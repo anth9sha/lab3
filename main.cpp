@@ -425,7 +425,10 @@ public:
         cout << "RB Tree: Preorder" << "\n";
         while (!stack.isEmpty()) {
             node = stack.pop();
-            cout << node->data << " ";
+            if (node->color == BLACK)
+                cout << node->data << ":B ";
+            else
+                cout << node->data << ":R ";
             if (node->right != nullptr) {
                 stack.push(node->right);
             }
@@ -446,7 +449,10 @@ public:
                 node = node->left;
             } else {
                 node = stack.pop();
-                cout << node->data << " ";
+                if (node->color == BLACK)
+                    cout << node->data << ":B ";
+                else
+                    cout << node->data << ":R ";
                 node = node->right;
             }
         }
@@ -467,7 +473,10 @@ public:
                 if (peekNode->right != nullptr && lastVisited != peekNode->right) {
                     node = peekNode->right;
                 } else {
-                    cout << peekNode->data << " ";
+                    if (peekNode->color == BLACK)
+                        cout << peekNode->data << ":B ";
+                    else
+                        cout << peekNode->data << ":R ";
                     lastVisited = stack.pop();
                 }
             }
@@ -482,7 +491,10 @@ public:
         cout << "RB Tree: BFS" << "\n";
         while (!q.isEmpty()) {
             RBNode* current = q.pop();
-            cout << current->data << " ";
+            if (current->color == BLACK)
+                cout << current->data << ":B ";
+            else
+                cout << current->data << ":R ";
 
             if (current->left != nullptr) {
                 q.push(current->left);
